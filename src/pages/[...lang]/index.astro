@@ -40,7 +40,16 @@ const featured = projects.slice(0, 6);
       loading="eager"
       fetchpriority="high"
     />
-    <!-- Doble velo: horizontal para legibilidad del texto, vertical para asentar la imagen -->
+    <!--
+      Doble velo. En escritorio el degradado horizontal despeja la mitad izquierda
+      para el texto; en móvil el texto ocupa todo el ancho, así que se refuerza con
+      una capa plana adicional.
+    -->
+    <div
+      class="absolute inset-0 bg-asphalt-950/45 sm:bg-transparent"
+      aria-hidden="true"
+    >
+    </div>
     <div
       class="absolute inset-0 bg-gradient-to-r from-asphalt-950 via-asphalt-950/85 to-asphalt-950/25"
       aria-hidden="true"
