@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro';
+import { localizePath, type Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  image: string;
+  breadcrumbs?: { label: string; href?: string }[];
+}
+const { lang, eyebrow, title, subtitle, image, breadcrumbs = [] } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-asphalt-950">
+  <img
+    src={`/img/obras/${image}.webp`}
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover opacity-30"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-asphalt-950 via-asphalt-950/85 to-asphalt-950/40"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-x relative py-16 sm:py-20 lg:py-24">
+    {
+      breadcrumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex flex-wrap items-center gap-2 text-xs text-asphalt-400">
+            {breadcrumbs.map((c, i) => (
+              <>
+                {i > 0 && <Icon name="arrow" class="h-3 w-3 opacity-50" />}
+                <li>
+                  {c.href ? (
+                    <a href={localizePath(c.href, lang)} class="transition-colors hover:text-white">
+                      {c.label}
+                    </a>
+                  ) : (
+                    <span class="text-asphalt-300">{c.label}</span>
+                  )}
+                </li>
+              </>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    {eyebrow && <p class="eyebrow !text-signal-400">{eyebrow}</p>}
+
+    <h1 class="mt-4 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+      {title}
+    </h1>
+
+    {
+      subtitle && (
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-asphalt-300">{subtitle}</p>
+      )
+    }
+  </div>
+
+  <div class="hazard-stripe h-1.5" aria-hidden="true"></div>
+</section>

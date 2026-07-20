@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+  Sistema de diseño Asfalcat.
+  Paleta industrial: el gris del asfalto como base, el amarillo de señalización
+  vial como acento. Sin degradados ni adornos: la obra pública se comunica
+  con contraste, orden y tipografía sólida.
+*/
+@theme {
+  /* Grises "asfalto" — base neutra fría */
+  --color-asphalt-50: #f6f7f8;
+  --color-asphalt-100: #eceef0;
+  --color-asphalt-200: #d5d9dd;
+  --color-asphalt-300: #b0b8bf;
+  --color-asphalt-400: #85909a;
+  --color-asphalt-500: #67727d;
+  --color-asphalt-600: #525c66;
+  --color-asphalt-700: #434b53;
+  --color-asphalt-800: #2b3137;
+  --color-asphalt-900: #1c2126;
+  --color-asphalt-950: #0f1316;
+
+  /* Amarillo señalización vial */
+  --color-signal-50: #fffbeb;
+  --color-signal-100: #fef3c7;
+  --color-signal-200: #fde68a;
+  --color-signal-300: #fcd34d;
+  --color-signal-400: #fbbf24;
+  --color-signal-500: #f5a814;
+  --color-signal-600: #d98207;
+  --color-signal-700: #b45c09;
+  --color-signal-800: #92470e;
+  --color-signal-900: #783b0f;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-hero: clamp(2.5rem, 6vw, 4.75rem);
+  --text-section: clamp(1.875rem, 3.5vw, 2.75rem);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-asphalt-800 font-sans antialiased;
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-asphalt-900 font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  /* Compensa el header fijo al saltar a un ancla */
+  :target {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    @apply bg-signal-400 text-asphalt-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-signal-600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Etiqueta superior de sección */
+  /* signal-800 sobre fondos claros: signal-700 se queda en 4.37:1, por debajo de AA */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase
+           tracking-[0.18em] text-signal-800;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-signal-500;
+  }
+
+  /*
+    Tailwind 4 no permite @apply de clases de componente propias, así que la
+    base del botón se declara una vez con un selector agrupado.
+  */
+  .btn,
+  .btn-primary,
+  .btn-dark,
+  .btn-outline,
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3.5
+           text-sm font-semibold tracking-wide transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-signal-500 text-asphalt-950 hover:bg-signal-400;
+  }
+
+  .btn-dark {
+    @apply bg-asphalt-900 text-white hover:bg-asphalt-800;
+  }
+
+  .btn-outline {
+    @apply border border-asphalt-300 text-asphalt-800 hover:border-asphalt-900
+           hover:bg-asphalt-900 hover:text-white;
+  }
+
+  .btn-ghost-light {
+    @apply border border-white/30 text-white hover:bg-white hover:text-asphalt-900;
+  }
+
+  .prose-asfalcat {
+    @apply space-y-5 text-[1.0625rem] leading-relaxed text-asphalt-600;
+  }
+}
+
+/* Franja diagonal de señalización — usada como separador */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-signal-500) 0 12px,
+    var(--color-asphalt-900) 12px 24px
+  );
+}

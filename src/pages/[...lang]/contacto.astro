@@ -1,0 +1,230 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { langPaths } from '../../i18n/paths';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/ui';
+import { company } from '../../data/company';
+import { services } from '../../data/services';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+
+/**
+ * Endpoint del formulario.
+ * Sustituir por el ID real de Formspree (o el endpoint que se elija) antes de
+ * publicar. Mientras esté vacío, el formulario cae al cliente de correo.
+ */
+const FORM_ENDPOINT = '';
+const formAction = FORM_ENDPOINT || `mailto:${company.email}`;
+
+const mapQuery = encodeURIComponent(
+  `${company.address.street}, ${company.address.postalCode} ${company.address.city}, ${company.address.province}`
+);
+
+const fieldBase =
+  'w-full rounded-sm border border-asphalt-300 bg-white px-4 py-3 text-sm text-asphalt-900 ' +
+  'placeholder:text-asphalt-400 transition-colors focus:border-asphalt-900 focus:outline-none ' +
+  'focus:ring-2 focus:ring-signal-400/40';
+const labelBase = 'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-asphalt-700';
+---
+
+<Layout
+  lang={lang}
+  path="/contacto"
+  title={t('contact.title')}
+  description={t('contact.subtitle')}
+>
+  <PageHero
+    lang={lang}
+    eyebrow={t('nav.contact')}
+    title={t('contact.title')}
+    subtitle={t('contact.subtitle')}
+    image="caldes-de-montbui-cehisa-2"
+    breadcrumbs={[{ label: t('nav.home'), href: '/' }, { label: t('nav.contact') }]}
+  />
+
+  <section class="container-x grid gap-12 py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
+    <!-- Datos -->
+    <div class="lg:col-span-5">
+      <h2 class="text-2xl font-bold">{company.legalName}</h2>
+
+      <ul class="mt-8 space-y-7">
+        <li class="flex gap-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-asphalt-900 text-signal-400">
+            <Icon name="pin" class="h-5 w-5" />
+          </span>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-asphalt-500">
+              {t('contact.address')}
+            </p>
+            <p class="mt-1 leading-relaxed text-asphalt-800">
+              {company.address.street}<br />
+              {company.address.postalCode} {company.address.city} ({company.address.province})
+            </p>
+          </div>
+        </li>
+
+        <li class="flex gap-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-asphalt-900 text-signal-400">
+            <Icon name="phone" class="h-5 w-5" />
+          </span>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-asphalt-500">
+              {t('contact.phone')}
+            </p>
+            <a
+              href={`tel:${company.phone.replace(/\s/g, '')}`}
+              class="mt-1 block text-xl font-bold text-asphalt-900 transition-colors hover:text-signal-700"
+            >
+              {company.phoneDisplay}
+            </a>
+          </div>
+        </li>
+
+        <li class="flex gap-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-asphalt-900 text-signal-400">
+            <Icon name="mail" class="h-5 w-5" />
+          </span>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-asphalt-500">
+              {t('contact.email')}
+            </p>
+            <a
+              href={`mailto:${company.email}`}
+              class="mt-1 block text-asphalt-800 transition-colors hover:text-signal-700"
+            >
+              {company.email}
+            </a>
+          </div>
+        </li>
+
+        <li class="flex gap-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-asphalt-900 text-signal-400">
+            <Icon name="users" class="h-5 w-5" />
+          </span>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-asphalt-500">
+              {t('contact.people')}
+            </p>
+            <ul class="mt-2 space-y-1.5">
+              {
+                company.contacts.map((c) => (
+                  <li class="text-asphalt-800">
+                    <span class="font-medium">{c.name}</span> ·{' '}
+                    <a
+                      href={`tel:${c.phone.replace(/\s/g, '')}`}
+                      class="transition-colors hover:text-signal-700"
+                    >
+                      {c.phoneDisplay}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Formulario -->
+    <div class="lg:col-span-7">
+      <div class="rounded-sm border border-asphalt-200 bg-asphalt-50 p-7 lg:p-9">
+        <h2 class="text-2xl font-bold">{t('contact.form.title')}</h2>
+
+        <form
+          action={formAction}
+          method="POST"
+          class="mt-7 grid gap-5 sm:grid-cols-2"
+        >
+          <div>
+            <label class={labelBase} for="name">
+              {t('contact.form.name')} <span class="text-signal-800">*</span>
+            </label>
+            <input class={fieldBase} type="text" id="name" name="name" required autocomplete="name" />
+          </div>
+
+          <div>
+            <label class={labelBase} for="phone">{t('contact.form.phone')}</label>
+            <input class={fieldBase} type="tel" id="phone" name="phone" autocomplete="tel" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class={labelBase} for="email">
+              {t('contact.form.email')} <span class="text-signal-800">*</span>
+            </label>
+            <input
+              class={fieldBase}
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class={labelBase} for="service">{t('contact.form.service')}</label>
+            <select class={fieldBase} id="service" name="service">
+              <option value="">{t('contact.form.servicePlaceholder')}</option>
+              {
+                services.map((s) => (
+                  <option value={s.slug}>{s.title[lang]}</option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class={labelBase} for="message">
+              {t('contact.form.message')} <span class="text-signal-800">*</span>
+            </label>
+            <textarea
+              class={fieldBase}
+              id="message"
+              name="message"
+              rows="5"
+              required
+              placeholder={t('contact.form.messagePlaceholder')}></textarea>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="flex cursor-pointer items-start gap-3 text-sm text-asphalt-600">
+              <input
+                type="checkbox"
+                name="privacy"
+                required
+                class="mt-0.5 h-4 w-4 shrink-0 rounded-xs border-asphalt-400 text-signal-600 focus:ring-signal-400"
+              />
+              <span>{t('contact.form.privacy')}</span>
+            </label>
+          </div>
+
+          <div class="sm:col-span-2">
+            <button type="submit" class="btn-dark w-full sm:w-auto">
+              {t('contact.form.submit')}
+              <Icon name="arrow" class="h-4 w-4" />
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mapa -->
+  <section class="border-t border-asphalt-200">
+    <h2 class="sr-only">{t('contact.map')}</h2>
+    <iframe
+      title={t('contact.map')}
+      src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+      width="100%"
+      height="460"
+      style="border:0"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="block w-full grayscale-[0.4]"></iframe>
+  </section>
+</Layout>

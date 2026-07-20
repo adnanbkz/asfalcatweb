@@ -1,0 +1,257 @@
+---
+import Icon from './Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { company } from '../data/company';
+import { areas, getServicesByArea } from '../data/services';
+import { localizePath, type Lang } from '../i18n/config';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+const L = (p: string) => localizePath(p, lang);
+
+const navLinks = [
+  { href: '/empresa', label: t('nav.company') },
+  { href: '/obras', label: t('nav.projects') },
+  { href: '/maquinaria', label: t('nav.machinery') },
+  { href: '/contacto', label: t('nav.contact') },
+];
+
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-asphalt-200/80 bg-white/95 backdrop-blur
+         supports-[backdrop-filter]:bg-white/85"
+>
+  <!-- Barra superior de contacto -->
+  <div class="hidden bg-asphalt-900 text-asphalt-200 lg:block">
+    <div class="container-x flex h-10 items-center justify-between text-xs">
+      <p class="flex items-center gap-2">
+        <Icon name="pin" class="h-3.5 w-3.5 text-signal-400" />
+        <span>{company.address.street}, {company.address.postalCode} {company.address.city}</span>
+      </p>
+      <div class="flex items-center gap-6">
+        <a
+          href={`mailto:${company.email}`}
+          class="flex items-center gap-2 transition-colors hover:text-white"
+        >
+          <Icon name="mail" class="h-3.5 w-3.5 text-signal-400" />
+          {company.email}
+        </a>
+        <a
+          href={`tel:${company.phone.replace(/\s/g, '')}`}
+          class="flex items-center gap-2 font-semibold text-white transition-colors hover:text-signal-400"
+        >
+          <Icon name="phone" class="h-3.5 w-3.5 text-signal-400" />
+          {company.phoneDisplay}
+        </a>
+        <LanguageSwitcher lang={lang} path={path} />
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra principal -->
+  <div class="container-x flex h-18 items-center justify-between gap-6 py-3">
+    <a href={L('/')} class="group flex shrink-0 items-center gap-3" aria-label={company.shortName}>
+      <span class="hazard-stripe h-10 w-2.5 rounded-[1px]" aria-hidden="true"></span>
+      <span class="leading-none">
+        <span class="block text-2xl font-extrabold tracking-tight text-asphalt-900">
+          ASFAL<span class="text-signal-600">CAT</span>
+        </span>
+        <span class="mt-1 block text-[0.6rem] font-medium uppercase tracking-[0.2em] text-asphalt-400">
+          Obra civil · Barcelona
+        </span>
+      </span>
+    </a>
+
+    <!-- Navegación escritorio -->
+    <nav class="hidden items-center gap-1 lg:flex" aria-label={t('nav.menu')}>
+      <div class="group relative">
+        <button
+          type="button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          data-mega-trigger
+          class:list={[
+            'flex items-center gap-1.5 rounded-sm px-4 py-2.5 text-sm font-semibold transition-colors',
+            isActive('/servicios')
+              ? 'text-signal-700'
+              : 'text-asphalt-700 hover:text-asphalt-950',
+          ]}
+        >
+          {t('nav.services')}
+          <Icon name="chevron" class="h-4 w-4 transition-transform group-hover:rotate-180" />
+        </button>
+
+        <!-- Megamenú -->
+        <div
+          class="invisible absolute left-1/2 top-full z-50 w-[62rem] max-w-[92vw] -translate-x-1/2
+                 pt-3 opacity-0 transition-all duration-200 group-hover:visible
+                 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+        >
+          <div class="rounded-sm border border-asphalt-200 bg-white p-7 shadow-2xl shadow-asphalt-900/10">
+            <div class="grid grid-cols-3 gap-x-8 gap-y-7">
+              {
+                areas.map((area) => (
+                  <div>
+                    <a
+                      href={L(`/servicios#${area.id}`)}
+                      class="mb-3 flex items-center gap-2.5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-signal-700 hover:text-signal-800"
+                    >
+                      <Icon name={area.icon} class="h-4 w-4" />
+                      {area.title[lang]}
+                    </a>
+                    <ul class="space-y-1">
+                      {getServicesByArea(area.id).map((s) => (
+                        <li>
+                          <a
+                            href={L(`/servicios/${s.slug}`)}
+                            class="block rounded-sm px-2.5 py-1.5 text-sm text-asphalt-600 transition-colors hover:bg-asphalt-50 hover:text-asphalt-950"
+                          >
+                            {s.title[lang]}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="mt-6 border-t border-asphalt-100 pt-5">
+              <a
+                href={L('/servicios')}
+                class="inline-flex items-center gap-2 text-sm font-semibold text-asphalt-900 hover:text-signal-700"
+              >
+                {t('nav.allServices')}
+                <Icon name="arrow" class="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {
+        navLinks.map((link) => (
+          <a
+            href={L(link.href)}
+            class:list={[
+              'rounded-sm px-4 py-2.5 text-sm font-semibold transition-colors',
+              isActive(link.href)
+                ? 'text-signal-700'
+                : 'text-asphalt-700 hover:text-asphalt-950',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+
+      <a href={L('/contacto')} class="btn-primary ml-3 !px-5 !py-2.5">
+        {t('cta.button')}
+      </a>
+    </nav>
+
+    <!-- Acciones móvil -->
+    <div class="flex items-center gap-2 lg:hidden">
+      <a
+        href={`tel:${company.phone.replace(/\s/g, '')}`}
+        class="rounded-sm bg-signal-500 p-2.5 text-asphalt-950"
+        aria-label={t('cta.call')}
+      >
+        <Icon name="phone" class="h-5 w-5" />
+      </a>
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t('nav.menu')}
+        class="rounded-sm border border-asphalt-300 p-2.5 text-asphalt-800"
+      >
+        <Icon name="menu" class="h-5 w-5" data-menu-icon-open />
+        <Icon name="close" class="hidden h-5 w-5" data-menu-icon-close />
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div
+    id="mobile-menu"
+    hidden
+    class="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-asphalt-200 bg-white lg:hidden"
+  >
+    <nav class="container-x space-y-6 py-6" aria-label={t('nav.menu')}>
+      {
+        areas.map((area) => (
+          <div>
+            <p class="mb-2 flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-signal-700">
+              <Icon name={area.icon} class="h-4 w-4" />
+              {area.title[lang]}
+            </p>
+            <ul class="grid grid-cols-2 gap-1">
+              {getServicesByArea(area.id).map((s) => (
+                <li>
+                  <a
+                    href={L(`/servicios/${s.slug}`)}
+                    class="block py-1.5 text-sm text-asphalt-600"
+                  >
+                    {s.title[lang]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <ul class="space-y-1 border-t border-asphalt-200 pt-5">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={L(link.href)} class="block py-2 font-semibold text-asphalt-900">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href={L('/contacto')} class="btn-primary w-full">{t('cta.button')}</a>
+
+      <div class="border-t border-asphalt-200 pt-5">
+        <LanguageSwitcher lang={lang} path={path} variant="light" />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('#mobile-menu');
+  const iconOpen = document.querySelector<SVGElement>('[data-menu-icon-open]');
+  const iconClose = document.querySelector<SVGElement>('[data-menu-icon-close]');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    if (menu) menu.hidden = isOpen;
+    iconOpen?.classList.toggle('hidden', !isOpen);
+    iconClose?.classList.toggle('hidden', isOpen);
+  });
+
+  // Cierra el menú al pasar a escritorio
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches && menu && !menu.hidden) {
+      menu.hidden = true;
+      toggle?.setAttribute('aria-expanded', 'false');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+    }
+  });
+</script>

@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company } from '../data/company';
+import { languages, localeCodes, localizePath, type Lang } from '../i18n/config';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Ruta sin prefijo de idioma, p. ej. "/servicios/asfalto". Para hreflang. */
+  path: string;
+  image?: string;
+}
+
+const { lang, title, description, path, image } = Astro.props;
+const t = useTranslations(lang);
+
+const site = Astro.site ?? new URL('https://www.asfalcat.com');
+const canonical = new URL(localizePath(path, lang), site).href;
+const ogImage = new URL(image ?? '/img/obras/sta-perpetua-pol-ind-can-bernades.webp', site).href;
+const fullTitle = `${title} | ${company.shortName}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  name: company.legalName,
+  alternateName: company.shortName,
+  url: site.href,
+  telephone: company.phone,
+  email: company.email,
+  image: ogImage,
+  description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.address.street,
+    postalCode: company.address.postalCode,
+    addressLocality: company.address.city,
+    addressRegion: company.address.province,
+    addressCountry: company.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: company.address.lat,
+    longitude: company.address.lng,
+  },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Barcelona' },
+    { '@type': 'AdministrativeArea', name: 'Catalunya' },
+  ],
+  sameAs: Object.values(company.social),
+};
+---
+
+<!doctype html>
+<html lang={localeCodes[lang]} class="scroll-pt-24">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1c2126" />
+
+    {
+      (Object.keys(languages) as Lang[]).map((l) => (
+        <link
+          rel="alternate"
+          hreflang={localeCodes[l]}
+          href={new URL(localizePath(path, l), site).href}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(localizePath(path, 'es'), site).href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.shortName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={localeCodes[lang].replace('-', '_')} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]
+             focus:rounded-sm focus:bg-signal-500 focus:px-5 focus:py-3 focus:font-semibold
+             focus:text-asphalt-950"
+    >
+      {t('nav.skipToContent')}
+    </a>
+
+    <Header lang={lang} path={path} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+  </body>
+</html>

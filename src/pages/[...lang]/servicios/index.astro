@@ -1,0 +1,87 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/Icon.astro';
+import CtaBanner from '../../../components/CtaBanner.astro';
+import { langPaths } from '../../../i18n/paths';
+import { localizePath, type Lang } from '../../../i18n/config';
+import { useTranslations } from '../../../i18n/ui';
+import { areas, getServicesByArea } from '../../../data/services';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const L = (p: string) => localizePath(p, lang);
+---
+
+<Layout
+  lang={lang}
+  path="/servicios"
+  title={t('services.title')}
+  description={t('services.subtitle')}
+>
+  <PageHero
+    lang={lang}
+    eyebrow={t('nav.services')}
+    title={t('services.title')}
+    subtitle={t('services.subtitle')}
+    image="hostalets-planta-valorizacion-3"
+    breadcrumbs={[{ label: t('nav.home'), href: '/' }, { label: t('nav.services') }]}
+  />
+
+  {
+    areas.map((area, idx) => (
+      <section
+        id={area.id}
+        class:list={['py-16 lg:py-20', idx % 2 === 1 && 'bg-asphalt-50']}
+      >
+        <div class="container-x">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="flex h-12 w-12 items-center justify-center rounded-sm bg-asphalt-900 text-signal-400">
+              <Icon name={area.icon} class="h-6 w-6" />
+            </span>
+            <div>
+              <h2 class="text-2xl font-bold sm:text-3xl">{area.title[lang]}</h2>
+            </div>
+          </div>
+
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed text-asphalt-600">
+            {area.summary[lang]}
+          </p>
+
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {getServicesByArea(area.id).map((s) => (
+              <a
+                href={L(`/servicios/${s.slug}`)}
+                class="group flex flex-col overflow-hidden rounded-sm border border-asphalt-200 bg-white transition-all hover:border-asphalt-900 hover:shadow-xl hover:shadow-asphalt-900/5"
+              >
+                <div class="overflow-hidden bg-asphalt-100">
+                  <img
+                    src={`/img/obras/${s.cover}.webp`}
+                    alt={s.title[lang]}
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-16/10 w-full object-cover transition-transform duration-500 ease-[var(--ease-out-quart)] group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <h3 class="text-lg font-semibold">{s.title[lang]}</h3>
+                  <p class="mt-2.5 flex-1 text-sm leading-relaxed text-asphalt-500">
+                    {s.summary[lang]}
+                  </p>
+                  <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-signal-700">
+                    {t('nav.services')}
+                    <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBanner lang={lang} />
+</Layout>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  images: string[];
+  title?: string;
+  /** Texto base para el alt de cada imagen. */
+  altBase: string;
+}
+const { images, title, altBase } = Astro.props;
+---
+
+{
+  images.length > 0 && (
+    <section class="container-x py-16 lg:py-20">
+      {title && (
+        <h2 class="mb-8 text-2xl font-bold sm:text-3xl">{title}</h2>
+      )}
+
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        {images.map((img, i) => (
+          <figure
+            class:list={[
+              'group relative overflow-hidden rounded-sm bg-asphalt-100',
+              // La primera imagen ocupa el doble en pantallas grandes
+              i === 0 && 'col-span-2 lg:row-span-2',
+            ]}
+          >
+            <img
+              src={`/img/obras/${img}.webp`}
+              alt={`${altBase} — ${i + 1}`}
+              loading={i < 3 ? 'eager' : 'lazy'}
+              decoding="async"
+              class:list={[
+                'w-full object-cover transition-transform duration-500 ease-[var(--ease-out-quart)] group-hover:scale-[1.04]',
+                i === 0 ? 'aspect-4/3 lg:aspect-square' : 'aspect-4/3',
+              ]}
+            />
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}

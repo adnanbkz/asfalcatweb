@@ -1,0 +1,137 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Gallery from '../../../components/Gallery.astro';
+import Icon from '../../../components/Icon.astro';
+import CtaBanner from '../../../components/CtaBanner.astro';
+import { languages, defaultLang, localizePath, type Lang } from '../../../i18n/config';
+import { useTranslations } from '../../../i18n/ui';
+import { areas, services, getServicesByArea } from '../../../data/services';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).flatMap((lang) =>
+    services.map((service) => ({
+      params: {
+        lang: lang === defaultLang ? undefined : lang,
+        slug: service.slug,
+      },
+      props: { lang, service },
+    }))
+  );
+}
+
+const { lang, service } = Astro.props as {
+  lang: Lang;
+  service: (typeof services)[number];
+};
+const t = useTranslations(lang);
+const L = (p: string) => localizePath(p, lang);
+
+const area = areas.find((a) => a.id === service.area)!;
+const siblings = getServicesByArea(service.area).filter((s) => s.slug !== service.slug);
+const bullets = service.bullets?.[lang] ?? [];
+---
+
+<Layout
+  lang={lang}
+  path={`/servicios/${service.slug}`}
+  title={service.title[lang]}
+  description={service.summary[lang]}
+  image={`/img/obras/${service.cover}.webp`}
+>
+  <PageHero
+    lang={lang}
+    eyebrow={area.title[lang]}
+    title={service.title[lang]}
+    subtitle={service.summary[lang]}
+    image={service.cover}
+    breadcrumbs={[
+      { label: t('nav.home'), href: '/' },
+      { label: t('nav.services'), href: '/servicios' },
+      { label: service.title[lang] },
+    ]}
+  />
+
+  <div class="container-x grid gap-12 py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
+    <!-- Cuerpo -->
+    <div class="lg:col-span-8">
+      <div class="prose-asfalcat">
+        {service.body[lang].map((p) => <p>{p}</p>)}
+      </div>
+
+      {
+        bullets.length > 0 && (
+          <div class="mt-10 rounded-sm border border-asphalt-200 bg-asphalt-50 p-7">
+            <h2 class="text-sm font-bold uppercase tracking-widest text-asphalt-900">
+              {t('services.highlights')}
+            </h2>
+            <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+              {bullets.map((b) => (
+                <li class="flex gap-3 text-sm leading-relaxed text-asphalt-600">
+                  <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-signal-600" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+
+    <!-- Lateral -->
+    <aside class="lg:col-span-4">
+      <div class="sticky top-28 space-y-6">
+        <div class="rounded-sm bg-asphalt-900 p-7 text-white">
+          <h2 class="text-xl font-bold text-white">{t('cta.title')}</h2>
+          <p class="mt-3 text-sm leading-relaxed text-asphalt-300">{t('cta.text')}</p>
+          <a href={L('/contacto')} class="btn-primary mt-6 w-full">
+            {t('home.hero.cta')}
+          </a>
+        </div>
+
+        {
+          siblings.length > 0 && (
+            <div class="rounded-sm border border-asphalt-200 p-7">
+              <h2 class="text-xs font-bold uppercase tracking-widest text-asphalt-900">
+                {t('services.inArea')}
+              </h2>
+              <ul class="mt-4 space-y-1">
+                {siblings.map((s) => (
+                  <li>
+                    <a
+                      href={L(`/servicios/${s.slug}`)}
+                      class="group flex items-center justify-between gap-3 rounded-sm py-2 text-sm text-asphalt-600 transition-colors hover:text-asphalt-950"
+                    >
+                      {s.title[lang]}
+                      <Icon
+                        name="arrow"
+                        class="h-4 w-4 shrink-0 text-asphalt-300 transition-transform group-hover:translate-x-1 group-hover:text-signal-600"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={L('/servicios')}
+                class="mt-4 inline-flex items-center gap-2 border-t border-asphalt-100 pt-4 text-sm font-semibold text-signal-700"
+              >
+                {t('services.backToServices')}
+                <Icon name="arrow" class="h-4 w-4" />
+              </a>
+            </div>
+          )
+        }
+      </div>
+    </aside>
+  </div>
+
+  <div class="border-t border-asphalt-200 bg-asphalt-50">
+    <Gallery
+      images={service.images}
+      title={t('services.gallery')}
+      altBase={`${service.title[lang]} · ${area.title[lang]}`}
+    />
+  </div>
+
+  <CtaBanner lang={lang} />
+</Layout>

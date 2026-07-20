@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { languages, defaultLang, type Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/ui';
+import { legalPages } from '../../data/legal';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).flatMap((lang) =>
+    legalPages.map((page) => ({
+      params: { lang: lang === defaultLang ? undefined : lang, legal: page.slug },
+      props: { lang, page },
+    }))
+  );
+}
+
+const { lang, page } = Astro.props as {
+  lang: Lang;
+  page: (typeof legalPages)[number];
+};
+const t = useTranslations(lang);
+---
+
+<Layout
+  lang={lang}
+  path={`/${page.slug}`}
+  title={page.title[lang]}
+  description={page.intro[lang]}
+>
+  <PageHero
+    lang={lang}
+    title={page.title[lang]}
+    subtitle={page.intro[lang]}
+    image="bcn-slurry-5"
+    breadcrumbs={[{ label: t('nav.home'), href: '/' }, { label: page.title[lang] }]}
+  />
+
+  <article class="container-x max-w-3xl py-16 lg:py-20">
+    {
+      page.sections.map((section) => (
+        <section class="mb-12 last:mb-0">
+          <h2 class="text-xl font-bold sm:text-2xl">{section.heading[lang]}</h2>
+          <div class="prose-asfalcat mt-4">
+            {section.body[lang].map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </article>
+</Layout>

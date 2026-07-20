@@ -1,0 +1,125 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { langPaths } from '../../i18n/paths';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/ui';
+import { projects } from '../../data/projects';
+import { areas } from '../../data/services';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+
+// Sólo mostramos filtros de áreas que tengan obras asociadas.
+const usedAreas = areas.filter((a) => projects.some((p) => p.area === a.id));
+---
+
+<Layout
+  lang={lang}
+  path="/obras"
+  title={t('projects.title')}
+  description={t('projects.subtitle')}
+>
+  <PageHero
+    lang={lang}
+    eyebrow={t('nav.projects')}
+    title={t('projects.title')}
+    subtitle={t('projects.subtitle')}
+    image="apista-aeromodelismo-st-cugat"
+    breadcrumbs={[{ label: t('nav.home'), href: '/' }, { label: t('nav.projects') }]}
+  />
+
+  <section class="container-x py-16 lg:py-20">
+    <!-- Filtros -->
+    <div class="flex flex-wrap gap-2" role="group" aria-label={t('projects.title')}>
+      <button
+        type="button"
+        data-filter="all"
+        aria-pressed="true"
+        class="filter-btn rounded-sm border border-asphalt-900 bg-asphalt-900 px-4 py-2 text-sm font-semibold text-white transition-colors"
+      >
+        {t('projects.filterAll')}
+      </button>
+      {
+        usedAreas.map((a) => (
+          <button
+            type="button"
+            data-filter={a.id}
+            aria-pressed="false"
+            class="filter-btn rounded-sm border border-asphalt-300 px-4 py-2 text-sm font-semibold text-asphalt-700 transition-colors hover:border-asphalt-900"
+          >
+            {a.title[lang]}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Rejilla -->
+    <div id="projects-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((p) => (
+          <article class="project-card group flex flex-col" data-area={p.area}>
+            <div class="overflow-hidden rounded-sm bg-asphalt-100">
+              <img
+                src={`/img/obras/${p.image}.webp`}
+                alt={`${p.title[lang]}, ${p.location}`}
+                loading="lazy"
+                decoding="async"
+                class="aspect-4/3 w-full object-cover transition-transform duration-500 ease-[var(--ease-out-quart)] group-hover:scale-[1.04]"
+              />
+            </div>
+            <p class="mt-4 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-signal-700">
+              <Icon name="pin" class="h-3.5 w-3.5" />
+              {p.location}
+            </p>
+            <h2 class="mt-1.5 text-lg font-semibold">{p.title[lang]}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-asphalt-500">{p.description[lang]}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p id="no-results" hidden class="py-16 text-center text-asphalt-500">
+      {t('projects.noResults')}
+    </p>
+  </section>
+
+  <CtaBanner lang={lang} />
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+  const empty = document.querySelector<HTMLElement>('#no-results');
+
+  const active = ['border-asphalt-900', 'bg-asphalt-900', 'text-white'];
+  const idle = ['border-asphalt-300', 'text-asphalt-700', 'hover:border-asphalt-900'];
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('bg-asphalt-900', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('border-asphalt-900', on);
+        idle.forEach((c) => b.classList.toggle(c, !on));
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = filter === 'all' || card.dataset.area === filter;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+
+      if (empty) empty.hidden = visible > 0;
+    });
+  });
+</script>

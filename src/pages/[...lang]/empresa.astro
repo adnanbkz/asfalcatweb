@@ -1,0 +1,149 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { langPaths } from '../../i18n/paths';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/ui';
+import { company, stats } from '../../data/company';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+
+const paragraphs = (['company.p1', 'company.p2', 'company.p3', 'company.p4', 'company.p5'] as const).map(
+  (k) => t(k)
+);
+
+const values = [1, 2, 3, 4].map((n) => ({
+  icon: ['shield', 'truck', 'clock', 'users'][n - 1],
+  title: t(`home.value.${n}.title` as 'home.value.1.title'),
+  text: t(`home.value.${n}.text` as 'home.value.1.text'),
+}));
+---
+
+<Layout
+  lang={lang}
+  path="/empresa"
+  title={t('company.title')}
+  description={t('company.subtitle')}
+>
+  <PageHero
+    lang={lang}
+    eyebrow={company.legalName}
+    title={t('company.title')}
+    subtitle={t('company.subtitle')}
+    image="asfalt-172"
+    breadcrumbs={[{ label: t('nav.home'), href: '/' }, { label: t('nav.company') }]}
+  />
+
+  <!-- Historia -->
+  <section class="container-x grid gap-12 py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
+    <div class="lg:col-span-7">
+      <p class="eyebrow">{company.shortName}</p>
+      <h2 class="mt-4 text-[length:var(--text-section)] font-bold">
+        {t('company.history.title')}
+      </h2>
+      <div class="prose-asfalcat mt-7">
+        {paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+
+    <div class="lg:col-span-5">
+      <img
+        src="/img/obras/compacto-sta.webp"
+        alt={t('company.history.title')}
+        loading="lazy"
+        decoding="async"
+        class="aspect-4/3 w-full rounded-sm object-cover"
+      />
+      <div class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-asphalt-200">
+        {
+          stats.map((s) => (
+            <div class="bg-white p-5">
+              <p class="text-2xl font-extrabold tracking-tight text-asphalt-900">
+                {s.value}
+                <span class="text-signal-700">{s.unit}</span>
+              </p>
+              <p class="mt-1 text-xs leading-snug text-asphalt-500">
+                {t(`stats.${s.key}` as 'stats.turf')}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="bg-asphalt-50 py-16 lg:py-20">
+    <div class="container-x">
+      <h2 class="max-w-3xl text-[length:var(--text-section)] font-bold">
+        {t('home.value.title')}
+      </h2>
+      <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((v) => (
+            <div class="border-t-2 border-asphalt-900 pt-6">
+              <Icon name={v.icon} class="h-7 w-7 text-signal-600" />
+              <h3 class="mt-4 text-lg font-semibold">{v.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-asphalt-500">{v.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Clientes -->
+  <section class="container-x py-16 lg:py-20">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="eyebrow">{t('home.clients.title')}</p>
+        <h2 class="mt-4 text-[length:var(--text-section)] font-bold">
+          {t('home.clients.title')}
+        </h2>
+        <p class="mt-6 text-lg leading-relaxed text-asphalt-600">{t('home.clients.text')}</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        {
+          [1, 2, 3, 4].map((n) => (
+            <div class="flex min-h-[8rem] flex-col justify-end rounded-sm border border-asphalt-200 p-5">
+              <Icon
+                name={['building', 'layers', 'truck', 'users'][n - 1]}
+                class="mb-3 h-6 w-6 text-signal-600"
+              />
+              <p class="font-semibold text-asphalt-900">
+                {t(`home.clients.${n}` as 'home.clients.1')}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Fundació Miró -->
+  <section class="bg-asphalt-900 py-16 lg:py-20">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <img
+        src="/img/obras/luigi.webp"
+        alt={t('company.culture.title')}
+        loading="lazy"
+        decoding="async"
+        class="max-h-[28rem] w-full rounded-sm object-cover"
+      />
+      <div>
+        <p class="eyebrow !text-signal-400">2014 · Barcelona</p>
+        <h2 class="mt-4 text-[length:var(--text-section)] font-bold text-white">
+          {t('company.culture.title')}
+        </h2>
+        <p class="mt-6 text-lg leading-relaxed text-asphalt-300">{t('company.culture.text')}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner lang={lang} />
+</Layout>

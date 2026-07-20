@@ -1,0 +1,45 @@
+---
+import { languages, localizePath, type Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  variant?: 'dark' | 'light';
+}
+const { lang, path, variant = 'dark' } = Astro.props;
+const entries = Object.entries(languages) as [Lang, string][];
+---
+
+<div
+  class:list={[
+    'flex items-center gap-1',
+    variant === 'dark' ? 'text-asphalt-400' : 'text-asphalt-500',
+  ]}
+>
+  {
+    entries.map(([code, label], i) => (
+      <>
+        {i > 0 && <span class="opacity-40">·</span>}
+        <a
+          href={localizePath(path, code)}
+          hreflang={code}
+          lang={code}
+          aria-current={code === lang ? 'true' : undefined}
+          title={label}
+          class:list={[
+            'px-1 text-xs font-semibold uppercase transition-colors',
+            code === lang
+              ? variant === 'dark'
+                ? 'text-signal-400'
+                : 'text-signal-700'
+              : variant === 'dark'
+                ? 'hover:text-white'
+                : 'hover:text-asphalt-900',
+          ]}
+        >
+          {code}
+        </a>
+      </>
+    ))
+  }
+</div>

@@ -1,0 +1,88 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { langPaths } from '../../i18n/paths';
+import { localizePath, type Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/ui';
+import { machinery } from '../../data/machinery';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<Layout
+  lang={lang}
+  path="/maquinaria"
+  title={t('machinery.title')}
+  description={t('machinery.subtitle')}
+>
+  <PageHero
+    lang={lang}
+    eyebrow={t('nav.machinery')}
+    title={t('machinery.title')}
+    subtitle={t('machinery.subtitle')}
+    image="equipo-compacto-2"
+    breadcrumbs={[{ label: t('nav.home'), href: '/' }, { label: t('nav.machinery') }]}
+  />
+
+  <section class="container-x space-y-16 py-16 lg:space-y-24 lg:py-20">
+    {
+      machinery.map((group, i) => (
+        <article class="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+          <div class:list={['lg:col-span-6', i % 2 === 1 && 'lg:order-2']}>
+            <img
+              src={`/img/obras/${group.image}.webp`}
+              alt={group.title[lang]}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="aspect-4/3 w-full rounded-sm object-cover"
+            />
+          </div>
+
+          <div class="lg:col-span-6">
+            <p class="eyebrow">
+              {String(i + 1).padStart(2, '0')}
+            </p>
+            <h2 class="mt-4 text-2xl font-bold sm:text-3xl">{group.title[lang]}</h2>
+            <p class="mt-4 text-lg leading-relaxed text-asphalt-600">
+              {group.description[lang]}
+            </p>
+
+            <p class="mt-7 text-xs font-bold uppercase tracking-widest text-asphalt-900">
+              {t('machinery.includes')}
+            </p>
+            <ul class="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {group.items[lang].map((item) => (
+                <li class="flex gap-2.5 text-sm text-asphalt-600">
+                  <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-signal-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <!-- Alquiler -->
+  <section class="bg-asphalt-50 py-16 lg:py-20">
+    <div class="container-x">
+      <div class="mx-auto max-w-3xl rounded-sm border-2 border-asphalt-900 bg-white p-8 text-center lg:p-12">
+        <Icon name="truck" class="mx-auto h-10 w-10 text-signal-600" />
+        <h2 class="mt-5 text-2xl font-bold sm:text-3xl">{t('machinery.rental.title')}</h2>
+        <p class="mt-4 text-lg leading-relaxed text-asphalt-600">{t('machinery.rental.text')}</p>
+        <a href={localizePath('/contacto', lang)} class="btn-dark mt-8">
+          {t('home.hero.cta')}
+          <Icon name="arrow" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner lang={lang} />
+</Layout>
