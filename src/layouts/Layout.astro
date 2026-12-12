@@ -13,9 +13,11 @@ interface Props {
   /** Ruta sin prefijo de idioma, p. ej. "/servicios/asfalto". Para hreflang. */
   path: string;
   image?: string;
+  /** En la landing, el header se integra sobre el hero oscuro cinemático. */
+  heroHeader?: boolean;
 }
 
-const { lang, title, description, path, image } = Astro.props;
+const { lang, title, description, path, image, heroHeader = false } = Astro.props;
 const t = useTranslations(lang);
 
 const site = Astro.site ?? new URL('https://www.asfalcat.com');
@@ -65,7 +67,7 @@ const jsonLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#1c2126" />
+    <meta name="theme-color" content="#0b0e12" />
 
     {
       (Object.keys(languages) as Lang[]).map((l) => (
@@ -91,7 +93,7 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -107,7 +109,7 @@ const jsonLd = {
       {t('nav.skipToContent')}
     </a>
 
-    <Header lang={lang} path={path} />
+    <Header lang={lang} path={path} dark={heroHeader} />
 
     <main id="main">
       <slot />

@@ -1,0 +1,118 @@
+/* ══ Bencho Image Compare — Asfalcat Signal Amber & Obsidian Styling ══ */
+.cmp {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: ew-resize;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #0b0e12;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cmp:focus-visible {
+  box-shadow: 0 0 0 2px #f5a814;
+}
+
+.cmp-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.cmp-before {
+  position: absolute;
+  inset: 0;
+}
+
+.cmp-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cmp-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: 2px;
+  background: rgba(11, 14, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #f8f7f3;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.cmp-tag.cmp-right {
+  left: auto;
+  right: 14px;
+  border-color: rgba(245, 168, 20, 0.45);
+  color: #fbbf24;
+}
+
+.cmp-tag[data-off] {
+  opacity: 0;
+}
+
+.cmp-line {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(245, 168, 20, 0.45));
+}
+
+.cmp-line path {
+  fill: none;
+  stroke: #f5a814;
+  stroke-width: 2.5;
+}
+
+.cmp-grip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  pointer-events: none;
+}
+
+.cmp-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f5a814;
+  color: #0b0e12;
+  box-shadow:
+    0 0 0 3px rgba(11, 14, 18, 0.85),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: scale 220ms cubic-bezier(0.24, 1.34, 0.38, 1);
+}
+
+.cmp:hover .cmp-knob {
+  scale: 1.08;
+}
+
+.cmp[data-held] .cmp-knob {
+  scale: 0.92;
+}

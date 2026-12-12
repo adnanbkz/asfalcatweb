@@ -1,0 +1,9 @@
+{
+  "install": "npm ci --no-audit --no-fund",
+  "terminals": [
+    {
+      "name": "astro-dev",
+      "command": "npm run dev -- --host 127.0.0.1"
+    }
+  ]
+}

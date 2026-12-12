@@ -1,13 +1,18 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Icon from '../../components/Icon.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
+import { HeroStage } from '../../components/home/HeroStage';
+import { MetricsBand } from '../../components/home/MetricsBand';
+import { ServicesAccordion } from '../../components/home/ServicesAccordion';
+import { EngineeringProof } from '../../components/home/EngineeringProof';
+import { ManifestoAndCulture } from '../../components/home/ManifestoAndCulture';
+import { ProjectsShowcase } from '../../components/home/ProjectsShowcase';
+import { ClientsAndCta } from '../../components/home/ClientsAndCta';
 import { langPaths } from '../../i18n/paths';
-import { localizePath, type Lang } from '../../i18n/config';
+import { localeCodes, localizePath, type Lang } from '../../i18n/config';
 import { useTranslations } from '../../i18n/ui';
 import { areas, getServicesByArea } from '../../data/services';
 import { projects } from '../../data/projects';
-import { company, stats } from '../../data/company';
+import { company } from '../../data/company';
 
 export const getStaticPaths = langPaths;
 
@@ -15,13 +20,170 @@ const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
 const L = (p: string) => localizePath(p, lang);
 
+// Hero split lines from existing trilingual copy
+const rawTitle = t('home.hero.title').split('<br>');
+const titleLines: [string, string] = [rawTitle[0] ?? '', rawTitle[1] ?? ''];
+
+// Curated field deck for interactive Bencho CardSwap in the Hero
+const deckItems = [
+  {
+    id: 'ap7',
+    title: projects.find((p) => p.id === 'ap7-area')?.title[lang] ?? 'AP-7',
+    location: 'Santa Perpètua · AP-7',
+    metric: '20 Tn',
+    src: '/img/obras/santa-perpetua-parking-ap7.webp',
+  },
+  {
+    id: 'mollet',
+    title: projects.find((p) => p.id === 'mollet-fresado')?.title[lang] ?? '25 calles',
+    location: 'Mollet del Vallès',
+    metric: lang === 'en' ? '25 STREETS' : lang === 'ca' ? '25 CARRERS' : '25 CALLES',
+    src: '/img/obras/mollet-del-valles-fresado-asfalto-2.webp',
+  },
+  {
+    id: 'tenis',
+    title: projects.find((p) => p.id === 'sant-sadurni-tenis')?.title[lang] ?? '6 pistas',
+    location: 'Sant Sadurní d’Anoia',
+    metric: '5.000 m²',
+    src: '/img/obras/st-sadurni-tenis-3.webp',
+  },
+  {
+    id: 'miro',
+    title: t('company.culture.title'),
+    location: 'Fundació Joan Miró · BCN',
+    metric: '2014',
+    src: '/img/obras/luigi.webp',
+  },
+];
+
+// Real municipalities & landmark sites from Asfalcat's portfolio
+const municipalities = [
+  'Barcelona',
+  'Santa Perpètua de Mogoda',
+  'Mollet del Vallès',
+  'Pallejà',
+  'Sant Sadurní d’Anoia',
+  'Castelldefels · Canal Olímpic',
+  'Colònia Güell',
+  'Parador de Cardona',
+  'Sant Just Desvern',
+  'Els Hostalets de Pierola',
+  'Esplugues de Llobregat',
+  'Caldes de Montbui',
+  'Rubí',
+  'Castellbisbal',
+  'Fundació Joan Miró',
+];
+
+// Numeric metrics for affectUI NumberTicker
+const statMetrics = [
+  { numericValue: 9000, unit: 'm²', label: t('stats.turf'), tag: 'PALLEJÀ' },
+  { numericValue: 25, unit: '', label: t('stats.streets'), tag: 'MOLLET · AMSA' },
+  { numericValue: 5000, unit: 'm²', label: t('stats.tennis'), tag: 'SANT SADURNÍ' },
+  {
+    numericValue: 100,
+    unit: '%',
+    label: t('stats.ownMeans'),
+    tag: lang === 'en' ? 'IN-HOUSE' : 'PLANTILLA',
+  },
+];
+
+// 5 Service area blades for Bencho Gaussian spring accordion
+const serviceBlades = areas.map((area) => ({
+  id: area.id,
+  title: area.title[lang],
+  summary: area.summary[lang],
+  cover: area.cover,
+  href: L(`/servicios#${area.id}`),
+  services: getServicesByArea(area.id).map((s) => ({
+    slug: s.slug,
+    title: s.title[lang],
+    href: L(`/servicios/${s.slug}`),
+  })),
+}));
+
+// Before/After comparison pairs (real Asfalcat site photographs)
+const comparePairs = [
+  {
+    id: 'milling-paving',
+    label: t('home.proof.pair1.label'),
+    beforeLabel: t('home.proof.pair1.before'),
+    afterLabel: t('home.proof.pair1.after'),
+    beforeImg: 'mollet-del-valles-fresado-asfalto-2',
+    afterImg: 'sta-perpetua-pol-ind-can-bernades',
+  },
+  {
+    id: 'earthworks-sports',
+    label: t('home.proof.pair2.label'),
+    beforeLabel: t('home.proof.pair2.before'),
+    afterLabel: t('home.proof.pair2.after'),
+    beforeImg: 'st-fruitos-tierras-3',
+    afterImg: 'st-sadurni-tenis-3',
+  },
+];
+
+// Verified project counts per discipline for EvilCharts
+const shortDisciplineMap: Record<Lang, Record<string, string>> = {
+  es: {
+    pavimentacion: 'Asfalto',
+    'obra-civil': 'Obra civil',
+    deportivos: 'Deporte',
+    'movimiento-tierras': 'Tierras',
+    senalizacion: 'Vial',
+  },
+  ca: {
+    pavimentacion: 'Asfalt',
+    'obra-civil': 'Obra civil',
+    deportivos: 'Esport',
+    'movimiento-tierras': 'Terres',
+    senalizacion: 'Viària',
+  },
+  en: {
+    pavimentacion: 'Asphalt',
+    'obra-civil': 'Civil',
+    deportivos: 'Sports',
+    'movimiento-tierras': 'Earth',
+    senalizacion: 'Safety',
+  },
+};
+
+const chartData = areas
+  .map((area) => ({
+    discipline: area.title[lang],
+    shortLabel: shortDisciplineMap[lang][area.id] ?? area.id,
+    projects: projects.filter((p) => p.area === area.id).length,
+  }))
+  .sort((a, b) => b.projects - a.projects);
+
+// 4 Engineering value pillars
 const values = [1, 2, 3, 4].map((n) => ({
-  icon: ['shield', 'truck', 'clock', 'users'][n - 1],
+  icon: (['shield', 'truck', 'clock', 'users'] as const)[n - 1],
   title: t(`home.value.${n}.title` as 'home.value.1.title'),
   text: t(`home.value.${n}.text` as 'home.value.1.text'),
 }));
 
-const featured = projects.slice(0, 6);
+// Projects list + area filter tabs
+const areaTitleById = Object.fromEntries(areas.map((a) => [a.id, a.title[lang]]));
+const projectFilters = areas
+  .filter((a) => projects.some((p) => p.area === a.id))
+  .map((a) => ({ id: a.id, label: shortDisciplineMap[lang][a.id] ?? a.title[lang] }));
+
+const showcaseProjects = projects.map((p) => ({
+  id: p.id,
+  area: p.area,
+  areaLabel: areaTitleById[p.area] ?? p.area,
+  location: p.location,
+  image: p.image,
+  title: p.title[lang],
+  description: p.description[lang],
+}));
+
+// Client sectors
+const clientSectors = [1, 2, 3, 4].map((n) => ({
+  icon: (['building', 'layers', 'industry', 'users'] as const)[n - 1],
+  title: t(`home.clients.${n}` as 'home.clients.1'),
+  subtitle: t(`home.clients.${n}.sub` as 'home.clients.1.sub'),
+}));
 ---
 
 <Layout
@@ -29,236 +191,116 @@ const featured = projects.slice(0, 6);
   path="/"
   title={t('home.hero.eyebrow')}
   description={t('home.hero.subtitle')}
+  heroHeader={true}
 >
-  <!-- ───────────────────────── Hero ───────────────────────── -->
-  <section class="relative isolate flex min-h-[36rem] items-center overflow-hidden bg-asphalt-950 lg:min-h-[44rem]">
-    <img
-      src="/img/obras/aextendedoraa6m.webp"
-      alt=""
-      aria-hidden="true"
-      class="absolute inset-0 h-full w-full object-cover object-center opacity-70"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <!--
-      Doble velo. En escritorio el degradado horizontal despeja la mitad izquierda
-      para el texto; en móvil el texto ocupa todo el ancho, así que se refuerza con
-      una capa plana adicional.
-    -->
-    <div
-      class="absolute inset-0 bg-asphalt-950/45 sm:bg-transparent"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="absolute inset-0 bg-gradient-to-r from-asphalt-950 via-asphalt-950/85 to-asphalt-950/25"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="absolute inset-0 bg-gradient-to-t from-asphalt-950/80 via-transparent to-asphalt-950/40"
-      aria-hidden="true"
-    >
-    </div>
+  <HeroStage
+    client:load
+    eyebrow={t('home.hero.eyebrow')}
+    titleLines={titleLines}
+    subtitle={t('home.hero.subtitle')}
+    ctaLabel={t('home.hero.cta')}
+    ctaHref={L('/contacto')}
+    cta2Label={t('home.hero.cta2')}
+    cta2Href={L('/obras')}
+    deckHint={t('home.hero.deckHint')}
+    scrollCue={t('home.hero.scrollCue')}
+    specFleet={t('home.hero.specFleet')}
+    deckItems={deckItems}
+  />
 
-    <div class="container-x relative py-20 lg:py-28">
-      <p class="eyebrow !text-signal-400">{t('home.hero.eyebrow')}</p>
+  <MetricsBand
+    client:visible
+    locale={localeCodes[lang]}
+    metrics={statMetrics}
+    municipalities={municipalities}
+  />
 
-      <h1
-        class="mt-6 max-w-4xl text-[length:var(--text-hero)] font-extrabold leading-[1.05] tracking-tight text-white"
-        set:html={t('home.hero.title')}
-      />
+  <ServicesAccordion
+    client:visible
+    eyebrow={t('nav.services')}
+    title={t('home.services.title')}
+    subtitle={t('home.services.subtitle')}
+    interactiveHint={t('home.services.interactiveHint')}
+    exploreLabel={t('home.services.exploreArea')}
+    machineryBadge={t('home.services.machineryBadge')}
+    machineryTitle={t('machinery.title')}
+    machinerySubtitle={t('machinery.subtitle')}
+    machineryCta={t('nav.machinery')}
+    machineryHref={L('/maquinaria')}
+    areas={serviceBlades}
+  />
 
-      <p class="mt-7 max-w-2xl text-lg leading-relaxed text-asphalt-300 sm:text-xl">
-        {t('home.hero.subtitle')}
-      </p>
+  <EngineeringProof
+    client:visible
+    eyebrow={t('home.proof.eyebrow')}
+    title={t('home.proof.title')}
+    subtitle={t('home.proof.subtitle')}
+    dragHint={t('home.proof.dragHint')}
+    pairs={comparePairs}
+    chartEyebrow={t('home.proof.chartEyebrow')}
+    chartTitle={t('home.proof.chartTitle')}
+    chartSubtitle={t('home.proof.chartSubtitle')}
+    chartSeriesLabel={t('home.proof.chartSeries')}
+    fleetNote={t('home.proof.fleetNote')}
+    totalProjects={projects.length}
+    chartData={chartData}
+  />
 
-      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-        <a href={L('/contacto')} class="btn-primary">
-          {t('home.hero.cta')}
-          <Icon name="arrow" class="h-4 w-4" />
-        </a>
-        <a href={L('/obras')} class="btn-ghost-light">{t('home.hero.cta2')}</a>
-      </div>
-    </div>
+  <ManifestoAndCulture
+    client:visible
+    companyName={company.shortName}
+    title={t('home.value.title')}
+    subtitle={t('home.value.subtitle')}
+    badgeTitle={
+      lang === 'en'
+        ? '100% IN-HOUSE CREW'
+        : lang === 'ca'
+          ? '100% PLANTILLA PRÒPIA'
+          : '100% PLANTILLA PROPIA'
+    }
+    badgeSubtitle={
+      lang === 'en'
+        ? 'NO MIDDLEMEN · NO SUBCONTRACTORS'
+        : lang === 'ca'
+          ? 'SENSE INTERMEDIARIS · SENSE SUBCONTRACTES'
+          : 'SIN INTERMEDIARIOS · SIN SUBCONTRATAS'
+    }
+    values={values}
+    cultureEyebrow={t('home.culture.eyebrow')}
+    cultureTitle={t('company.culture.title')}
+    cultureText={t('company.culture.text')}
+    cultureCta={t('home.culture.cta')}
+    companyHref={L('/empresa')}
+  />
 
-    <div class="hazard-stripe absolute bottom-0 left-0 h-1.5 w-full" aria-hidden="true"></div>
-  </section>
+  <ProjectsShowcase
+    client:visible
+    eyebrow={t('nav.projects')}
+    title={t('home.projects.title')}
+    subtitle={t('home.projects.subtitle')}
+    allLabel={t('projects.filterAll')}
+    allProjectsCta={t('home.projects.cta')}
+    allProjectsHref={L('/obras')}
+    inspectLabel={t('home.projects.inspect')}
+    similarCta={t('home.projects.similarCta')}
+    contactHref={L('/contacto')}
+    filters={projectFilters}
+    projects={showcaseProjects}
+  />
 
-  <!-- ───────────────────────── Cifras ───────────────────────── -->
-  <section class="border-b border-asphalt-200 bg-asphalt-50">
-    <div class="container-x grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-14">
-      {
-        stats.map((s) => (
-          <div>
-            <p class="text-4xl font-extrabold tracking-tight text-asphalt-900 lg:text-5xl">
-              {s.value}
-              <span class="text-signal-700">{s.unit}</span>
-            </p>
-            <p class="mt-2 text-sm leading-snug text-asphalt-500">
-              {t(`stats.${s.key}` as 'stats.turf')}
-            </p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- ───────────────────── Propuesta de valor ───────────────────── -->
-  <section class="container-x py-20 lg:py-24">
-    <div class="max-w-3xl">
-      <p class="eyebrow">{company.shortName}</p>
-      <h2 class="mt-4 text-[length:var(--text-section)] font-bold">{t('home.value.title')}</h2>
-      <p class="mt-5 text-lg leading-relaxed text-asphalt-600">{t('home.value.subtitle')}</p>
-    </div>
-
-    <div class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        values.map((v) => (
-          <div class="border-t-2 border-asphalt-900 pt-6">
-            <Icon name={v.icon} class="h-7 w-7 text-signal-600" />
-            <h3 class="mt-4 text-lg font-semibold">{v.title}</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-asphalt-500">{v.text}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- ───────────────────────── Servicios ───────────────────────── -->
-  <section class="bg-asphalt-50 py-20 lg:py-24">
-    <div class="container-x">
-      <div class="max-w-3xl">
-        <p class="eyebrow">{t('nav.services')}</p>
-        <h2 class="mt-4 text-[length:var(--text-section)] font-bold">{t('home.services.title')}</h2>
-        <p class="mt-5 text-lg leading-relaxed text-asphalt-600">{t('home.services.subtitle')}</p>
-      </div>
-
-      <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {
-          areas.map((area) => (
-            <a
-              href={L(`/servicios#${area.id}`)}
-              class="group relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-sm bg-asphalt-900 p-7"
-            >
-              <img
-                src={`/img/obras/${area.cover}.webp`}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                class="absolute inset-0 -z-10 h-full w-full object-cover opacity-45 transition-all duration-500 ease-[var(--ease-out-quart)] group-hover:scale-105 group-hover:opacity-30"
-              />
-              <div
-                class="absolute inset-0 -z-10 bg-gradient-to-t from-asphalt-950 via-asphalt-950/70 to-transparent"
-                aria-hidden="true"
-              />
-
-              <Icon name={area.icon} class="mb-4 h-8 w-8 text-signal-400" />
-              <h3 class="text-2xl font-bold text-white">{area.title[lang]}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-asphalt-300">{area.summary[lang]}</p>
-
-              <ul class="mt-5 flex flex-wrap gap-1.5">
-                {getServicesByArea(area.id).map((s) => (
-                  <li class="rounded-sm border border-white/20 px-2.5 py-1 text-[0.7rem] font-medium text-asphalt-200">
-                    {s.title[lang]}
-                  </li>
-                ))}
-              </ul>
-            </a>
-          ))
-        }
-
-        <!-- Tarjeta de maquinaria -->
-        <a
-          href={L('/maquinaria')}
-          class="group flex min-h-[22rem] flex-col justify-between rounded-sm border-2 border-asphalt-900 bg-white p-7 transition-colors hover:bg-asphalt-900"
-        >
-          <Icon name="truck" class="h-8 w-8 text-signal-600" />
-          <div>
-            <h3 class="text-2xl font-bold transition-colors group-hover:text-white">
-              {t('machinery.title')}
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-asphalt-500 transition-colors group-hover:text-asphalt-300">
-              {t('machinery.subtitle')}
-            </p>
-            <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-signal-700 transition-colors group-hover:text-signal-400">
-              {t('nav.machinery')}
-              <Icon name="arrow" class="h-4 w-4" />
-            </span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── Obras ───────────────────────── -->
-  <section class="container-x py-20 lg:py-24">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <div class="max-w-2xl">
-        <p class="eyebrow">{t('nav.projects')}</p>
-        <h2 class="mt-4 text-[length:var(--text-section)] font-bold">{t('home.projects.title')}</h2>
-        <p class="mt-5 text-lg leading-relaxed text-asphalt-600">{t('home.projects.subtitle')}</p>
-      </div>
-      <a href={L('/obras')} class="btn-outline">
-        {t('home.projects.cta')}
-        <Icon name="arrow" class="h-4 w-4" />
-      </a>
-    </div>
-
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        featured.map((p) => (
-          <article class="group">
-            <div class="overflow-hidden rounded-sm bg-asphalt-100">
-              <img
-                src={`/img/obras/${p.image}.webp`}
-                alt={p.title[lang]}
-                loading="lazy"
-                decoding="async"
-                class="aspect-4/3 w-full object-cover transition-transform duration-500 ease-[var(--ease-out-quart)] group-hover:scale-[1.04]"
-              />
-            </div>
-            <p class="mt-4 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-signal-700">
-              <Icon name="pin" class="h-3.5 w-3.5" />
-              {p.location}
-            </p>
-            <h3 class="mt-1.5 text-lg font-semibold">{p.title[lang]}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-asphalt-500">{p.description[lang]}</p>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- ───────────────────────── Clientes ───────────────────────── -->
-  <section class="bg-asphalt-900 py-20 lg:py-24">
-    <div class="container-x grid gap-12 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <p class="eyebrow !text-signal-400">{t('home.clients.title')}</p>
-        <h2 class="mt-4 text-[length:var(--text-section)] font-bold text-white">
-          {t('home.clients.title')}
-        </h2>
-        <p class="mt-6 text-lg leading-relaxed text-asphalt-300">{t('home.clients.text')}</p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-asphalt-800">
-        {
-          [1, 2, 3, 4].map((n) => (
-            <div class="flex min-h-[9rem] flex-col justify-end bg-asphalt-900 p-6">
-              <Icon
-                name={['building', 'layers', 'truck', 'users'][n - 1]}
-                class="mb-3 h-6 w-6 text-signal-500"
-              />
-              <p class="font-semibold text-white">
-                {t(`home.clients.${n}` as 'home.clients.1')}
-              </p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <CtaBanner lang={lang} />
+  <ClientsAndCta
+    client:visible
+    clientsEyebrow={t('home.clients.title')}
+    clientsTitle={t('home.clients.title')}
+    clientsText={t('home.clients.text')}
+    sectors={clientSectors}
+    ctaTitle={t('cta.title')}
+    ctaText={t('cta.text')}
+    ctaButton={t('cta.button')}
+    ctaHref={L('/contacto')}
+    phone={company.phone}
+    phoneDisplay={company.phoneDisplay}
+    contactsLabel={t('contact.people')}
+    contacts={[...company.contacts]}
+  />
 </Layout>
