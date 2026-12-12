@@ -21,23 +21,27 @@ const social = [
 ];
 ---
 
-<footer class="bg-asphalt-950 text-asphalt-400">
+<footer class="asphalt-surface relative overflow-hidden border-t border-white/10 text-asphalt-400">
   <div class="hazard-stripe h-1.5" aria-hidden="true"></div>
 
-  <div class="container-x py-16 lg:py-20">
-    <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+  <div class="container-x relative z-10 py-16 lg:py-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
       <!-- Marca -->
       <div class="lg:col-span-4">
-        <p class="text-3xl font-extrabold tracking-tight text-white">
+        <p class="font-display-tight text-5xl font-extrabold uppercase tracking-[-0.02em] text-white">
           ASFAL<span class="text-signal-500">CAT</span>
         </p>
-        <p class="mt-1 text-xs font-medium uppercase tracking-[0.2em] text-asphalt-400">
+        <p class="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-asphalt-400">
           {company.legalName}
         </p>
-        <p class="mt-5 max-w-sm text-sm leading-relaxed">{t('footer.tagline')}</p>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-asphalt-300">{t('footer.tagline')}</p>
+
+        <p class="mt-5 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-asphalt-500">
+          41°32&prime;14&Prime;N · 02°11&prime;16&Prime;E · BARCELONA
+        </p>
 
         <div class="mt-7">
-          <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-asphalt-400">
+          <p class="mb-3 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-asphalt-400">
             {t('footer.follow')}
           </p>
           <div class="flex gap-2">
@@ -48,7 +52,7 @@ const social = [
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  class="rounded-sm border border-asphalt-800 p-2.5 text-asphalt-400 transition-colors hover:border-signal-500 hover:bg-signal-500 hover:text-asphalt-950"
+                  class="rounded-[2px] border border-white/10 bg-white/[0.03] p-2.5 text-asphalt-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal-500 hover:bg-signal-500 hover:text-asphalt-950"
                 >
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d={s.d} />
@@ -62,25 +66,26 @@ const social = [
 
       <!-- Servicios -->
       <div class="lg:col-span-5">
-        <p class="mb-5 text-xs font-semibold uppercase tracking-widest text-white">
+        <p class="mb-6 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white">
           {t('footer.services')}
         </p>
-        <div class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+        <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
           {
-            areas.map((area) => (
+            areas.map((area, idx) => (
               <div>
                 <a
                   href={L(`/servicios#${area.id}`)}
-                  class="mb-1.5 block text-[0.7rem] font-bold uppercase tracking-wider text-signal-500 hover:text-signal-400"
+                  class="mb-2 flex items-center gap-2 font-mono text-[0.68rem] font-bold uppercase tracking-[0.14em] text-signal-400 hover:text-signal-300"
                 >
+                  <span class="text-asphalt-600">0{idx + 1}</span>
                   {area.title[lang]}
                 </a>
-                <ul class="space-y-1">
+                <ul class="space-y-1.5 border-l border-white/10 pl-3">
                   {getServicesByArea(area.id).map((s) => (
                     <li>
                       <a
                         href={L(`/servicios/${s.slug}`)}
-                        class="text-sm transition-colors hover:text-white"
+                        class="text-sm text-asphalt-300 transition-colors hover:text-white"
                       >
                         {s.title[lang]}
                       </a>
@@ -95,10 +100,10 @@ const social = [
 
       <!-- Contacto -->
       <div class="lg:col-span-3">
-        <p class="mb-5 text-xs font-semibold uppercase tracking-widest text-white">
+        <p class="mb-6 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white">
           {t('footer.contact')}
         </p>
-        <ul class="space-y-4 text-sm">
+        <ul class="space-y-4 text-sm text-asphalt-300">
           <li class="flex gap-3">
             <Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-signal-500" />
             <span>
@@ -111,7 +116,7 @@ const social = [
             <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-signal-500" />
             <a
               href={`tel:${company.phone.replace(/\s/g, '')}`}
-              class="font-semibold text-white transition-colors hover:text-signal-400"
+              class="font-mono font-semibold text-white transition-colors hover:text-signal-400"
             >
               {company.phoneDisplay}
             </a>
@@ -124,17 +129,17 @@ const social = [
           </li>
         </ul>
 
-        <p class="mt-6 mb-2 text-xs font-semibold uppercase tracking-widest text-asphalt-400">
+        <p class="mt-7 mb-2.5 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-asphalt-400">
           {t('contact.people')}
         </p>
-        <ul class="space-y-1.5 text-sm">
+        <ul class="space-y-2 text-sm">
           {
             company.contacts.map((c) => (
-              <li>
-                <span class="text-asphalt-300">{c.name}</span>{' '}
+              <li class="flex items-baseline justify-between gap-2 border-b border-white/[0.06] pb-2">
+                <span class="text-asphalt-300">{c.name}</span>
                 <a
                   href={`tel:${c.phone.replace(/\s/g, '')}`}
-                  class="transition-colors hover:text-white"
+                  class="font-mono text-xs text-signal-400 transition-colors hover:text-white"
                 >
                   {c.phoneDisplay}
                 </a>
@@ -146,9 +151,9 @@ const social = [
     </div>
 
     <div
-      class="mt-14 flex flex-col gap-4 border-t border-asphalt-800 pt-7 text-xs sm:flex-row sm:items-center sm:justify-between"
+      class="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-asphalt-400 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p>© {year} {company.legalName}. {t('footer.rights')}</p>
+      <p>© {year} {company.legalName.replace(/\.$/, '')}. {t('footer.rights')}</p>
       <div class="flex flex-wrap gap-x-6 gap-y-2">
         <a href={L('/aviso-legal')} class="transition-colors hover:text-white">{t('footer.legal')}</a>
         <a href={L('/privacidad')} class="transition-colors hover:text-white">{t('footer.privacy')}</a>

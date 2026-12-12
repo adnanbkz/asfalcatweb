@@ -21,6 +21,9 @@ export const ui = {
       'Ejecutamos directamente las obras que contratamos: sin intermediarios ni subcontratas. Personal de plantilla, maquinaria en propiedad y equipos de transporte propios.',
     'home.hero.cta': 'Solicitar presupuesto',
     'home.hero.cta2': 'Ver nuestras obras',
+    'home.hero.deckHint': 'Arrastra o pulsa para cambiar de obra',
+    'home.hero.scrollCue': 'Explorar obra civil',
+    'home.hero.specFleet': 'Equipos 5 Tn · 20 Tn · Wirtgen W100',
 
     // Home — propuesta de valor
     'home.value.title': 'Por qué trabajar con Asfalcat',
@@ -43,12 +46,39 @@ export const ui = {
     'home.services.title': 'Áreas de actividad',
     'home.services.subtitle':
       'Todo tipo de obras y servicios relacionados con la construcción y la obra civil.',
+    'home.services.exploreArea': 'Ver especialidad',
+    'home.services.interactiveHint': 'Pasa el cursor o pulsa sobre cada especialidad',
+    'home.services.machineryBadge': 'Flota en propiedad',
+
+    // Home — ingeniería / comparador y datos
+    'home.proof.eyebrow': 'Ejecución técnica verificada',
+    'home.proof.title': 'De la demolición y el fresado al acabado final',
+    'home.proof.subtitle':
+      'Desliza el comparador para observar el salto entre fases de obra y consulta la distribución real de proyectos documentados por especialidad.',
+    'home.proof.dragHint': 'Desliza para comparar',
+    'home.proof.pair1.label': 'Fresado → Pavimentación',
+    'home.proof.pair1.before': 'Fresado profundo · Mollet',
+    'home.proof.pair1.after': 'Firme terminado · Sta. Perpètua',
+    'home.proof.pair2.label': 'Tierras → Pistas de tenis',
+    'home.proof.pair2.before': 'Movimiento de tierras',
+    'home.proof.pair2.after': '6 pistas · Sant Sadurní',
+    'home.proof.chartEyebrow': 'Obras documentadas',
+    'home.proof.chartTitle': 'Distribución por especialidad',
+    'home.proof.chartSubtitle': '24 obras catalogadas en la provincia de Barcelona y Catalunya',
+    'home.proof.chartSeries': 'Obras ejecutadas',
+    'home.proof.fleetNote': '7 líneas de maquinaria en propiedad · Alquiler con conductor disponible',
 
     // Home — obras
     'home.projects.title': 'Obras realizadas',
     'home.projects.subtitle':
       'Una selección de proyectos ejecutados para ayuntamientos, constructoras, industria y particulares.',
     'home.projects.cta': 'Ver todas las obras',
+    'home.projects.inspect': 'Ampliar ficha',
+    'home.projects.similarCta': 'Solicitar presupuesto similar',
+
+    // Home — cultura / Miró
+    'home.culture.eyebrow': 'Hito cultural · 2014 · Barcelona',
+    'home.culture.cta': 'Conocer nuestra historia',
 
     // Home — clientes
     'home.clients.title': 'Quién confía en nosotros',
@@ -58,6 +88,10 @@ export const ui = {
     'home.clients.2': 'Constructoras',
     'home.clients.3': 'Industria',
     'home.clients.4': 'Comunidades y particulares',
+    'home.clients.1.sub': 'Viales urbanos, fresado, señalización y deporte municipal',
+    'home.clients.2.sub': 'Ejecución directa para obra pública y edificación',
+    'home.clients.3.sub': 'Polígonos, muelles y paros nocturnos programados',
+    'home.clients.4.sub': 'Accesos, aparcamientos comunitarios y fincas privadas',
 
     // Stats
     'stats.turf': 'de césped artificial instalado en Pallejà',
@@ -176,6 +210,9 @@ export const ui = {
       'Executem directament les obres que contractem: sense intermediaris ni subcontractes. Personal de plantilla, maquinària en propietat i equips de transport propis.',
     'home.hero.cta': 'Sol·licitar pressupost',
     'home.hero.cta2': 'Veure les nostres obres',
+    'home.hero.deckHint': 'Arrossega o prem per canviar d’obra',
+    'home.hero.scrollCue': 'Explorar obra civil',
+    'home.hero.specFleet': 'Equips 5 Tn · 20 Tn · Wirtgen W100',
 
     'home.value.title': 'Per què treballar amb Asfalcat',
     'home.value.subtitle':
@@ -196,11 +233,36 @@ export const ui = {
     'home.services.title': "Àrees d'activitat",
     'home.services.subtitle':
       "Tot tipus d'obres i serveis relacionats amb la construcció i l'obra civil.",
+    'home.services.exploreArea': 'Veure especialitat',
+    'home.services.interactiveHint': 'Passa el cursor o prem sobre cada especialitat',
+    'home.services.machineryBadge': 'Flota en propietat',
+
+    'home.proof.eyebrow': 'Execució tècnica verificada',
+    'home.proof.title': 'De la demolició i el fresat a l’acabat final',
+    'home.proof.subtitle':
+      'Llisca el comparador per observar el salt entre fases d’obra i consulta la distribució real de projectes documentats per especialitat.',
+    'home.proof.dragHint': 'Llisca per comparar',
+    'home.proof.pair1.label': 'Fresat → Pavimentació',
+    'home.proof.pair1.before': 'Fresat profund · Mollet',
+    'home.proof.pair1.after': 'Ferm acabat · Sta. Perpètua',
+    'home.proof.pair2.label': 'Terres → Pistes de tennis',
+    'home.proof.pair2.before': 'Moviment de terres',
+    'home.proof.pair2.after': '6 pistes · Sant Sadurní',
+    'home.proof.chartEyebrow': 'Obres documentades',
+    'home.proof.chartTitle': 'Distribució per especialitat',
+    'home.proof.chartSubtitle': '24 obres catalogades a la província de Barcelona i Catalunya',
+    'home.proof.chartSeries': 'Obres executades',
+    'home.proof.fleetNote': '7 línies de maquinària en propietat · Lloguer amb conductor disponible',
 
     'home.projects.title': 'Obres realitzades',
     'home.projects.subtitle':
       "Una selecció de projectes executats per a ajuntaments, constructores, indústria i particulars.",
     'home.projects.cta': 'Veure totes les obres',
+    'home.projects.inspect': 'Ampliar fitxa',
+    'home.projects.similarCta': 'Sol·licitar pressupost similar',
+
+    'home.culture.eyebrow': 'Fita cultural · 2014 · Barcelona',
+    'home.culture.cta': 'Conèixer la nostra història',
 
     'home.clients.title': 'Qui confia en nosaltres',
     'home.clients.text':
@@ -209,6 +271,10 @@ export const ui = {
     'home.clients.2': 'Constructores',
     'home.clients.3': 'Indústria',
     'home.clients.4': 'Comunitats i particulars',
+    'home.clients.1.sub': 'Vials urbans, fresat, senyalització i esport municipal',
+    'home.clients.2.sub': 'Execució directa per a obra pública i edificació',
+    'home.clients.3.sub': 'Polígons, molls i aturades nocturnes programades',
+    'home.clients.4.sub': 'Accessos, aparcaments comunitaris i finques privades',
 
     'stats.turf': 'de gespa artificial instal·lada a Pallejà',
     'stats.streets': 'carrers fresats i reasfaltats a Mollet',
@@ -319,6 +385,9 @@ export const ui = {
       'We carry out the works we contract directly — no middlemen, no subcontractors. In-house staff, owned machinery and our own transport fleet.',
     'home.hero.cta': 'Request a quote',
     'home.hero.cta2': 'See our work',
+    'home.hero.deckHint': 'Drag or click to cycle field projects',
+    'home.hero.scrollCue': 'Explore civil works',
+    'home.hero.specFleet': '5 t & 20 t crews · Wirtgen W100',
 
     'home.value.title': 'Why work with Asfalcat',
     'home.value.subtitle':
@@ -339,11 +408,36 @@ export const ui = {
     'home.services.title': 'Areas of activity',
     'home.services.subtitle':
       'All kinds of works and services related to construction and civil engineering.',
+    'home.services.exploreArea': 'Explore discipline',
+    'home.services.interactiveHint': 'Hover or click each discipline to expand',
+    'home.services.machineryBadge': 'Owned fleet',
+
+    'home.proof.eyebrow': 'Verified field execution',
+    'home.proof.title': 'From deep milling and earthworks to final surface',
+    'home.proof.subtitle':
+      'Drag the comparison slider to inspect civil-engineering phases and explore the real breakdown of documented projects by discipline.',
+    'home.proof.dragHint': 'Drag to compare',
+    'home.proof.pair1.label': 'Milling → Paving',
+    'home.proof.pair1.before': 'Deep milling · Mollet',
+    'home.proof.pair1.after': 'Finished asphalt · Sta. Perpètua',
+    'home.proof.pair2.label': 'Earthworks → Tennis courts',
+    'home.proof.pair2.before': 'Bulk earthworks',
+    'home.proof.pair2.after': '6 courts · Sant Sadurní',
+    'home.proof.chartEyebrow': 'Documented works',
+    'home.proof.chartTitle': 'Projects by discipline',
+    'home.proof.chartSubtitle': '24 catalogued projects across Barcelona province and Catalonia',
+    'home.proof.chartSeries': 'Completed works',
+    'home.proof.fleetNote': '7 owned machinery lines · Operated plant hire available',
 
     'home.projects.title': 'Completed projects',
     'home.projects.subtitle':
       'A selection of projects delivered for local councils, contractors, industry and private clients.',
     'home.projects.cta': 'View all projects',
+    'home.projects.inspect': 'Inspect project',
+    'home.projects.similarCta': 'Request a similar quote',
+
+    'home.culture.eyebrow': 'Cultural milestone · 2014 · Barcelona',
+    'home.culture.cta': 'Read our story',
 
     'home.clients.title': 'Who trusts us',
     'home.clients.text':
@@ -352,6 +446,10 @@ export const ui = {
     'home.clients.2': 'Contractors',
     'home.clients.3': 'Industry',
     'home.clients.4': 'Associations & private clients',
+    'home.clients.1.sub': 'Urban streets, milling, road marking & municipal sports',
+    'home.clients.2.sub': 'Direct execution for public works and construction',
+    'home.clients.3.sub': 'Industrial estates, yards & overnight planned shutdowns',
+    'home.clients.4.sub': 'Access roads, communal car parks & private estates',
 
     'stats.turf': 'of artificial turf installed in Pallejà',
     'stats.streets': 'streets milled and resurfaced in Mollet',

@@ -1,24 +1,31 @@
 @import "tailwindcss";
+@import "./transitions.css";
+
+@custom-variant dark (&:is(.dark *));
 
 /*
-  Sistema de diseño Asfalcat.
-  Paleta industrial: el gris del asfalto como base, el amarillo de señalización
-  vial como acento. Sin degradados ni adornos: la obra pública se comunica
-  con contraste, orden y tipografía sólida.
+  Sistema de diseño Asfalcat — Swiss Industrial Monolith.
+  Paleta arquitectónica: asfalto bituminoso profundo (#0b0e12), hormigón mineral
+  cálido (#f4f3ee), acero cepillado y amarillo señalización vial (#f5a814).
 */
 @theme {
-  /* Grises "asfalto" — base neutra fría */
-  --color-asphalt-50: #f6f7f8;
-  --color-asphalt-100: #eceef0;
-  --color-asphalt-200: #d5d9dd;
-  --color-asphalt-300: #b0b8bf;
-  --color-asphalt-400: #85909a;
-  --color-asphalt-500: #67727d;
-  --color-asphalt-600: #525c66;
-  --color-asphalt-700: #434b53;
-  --color-asphalt-800: #2b3137;
-  --color-asphalt-900: #1c2126;
-  --color-asphalt-950: #0f1316;
+  /* Grises "asfalto" — base industrial mineral */
+  --color-asphalt-50: #f6f6f4;
+  --color-asphalt-100: #ecece8;
+  --color-asphalt-200: #d8d8d2;
+  --color-asphalt-300: #b2b6bc;
+  --color-asphalt-400: #858d96;
+  --color-asphalt-500: #636c76;
+  --color-asphalt-600: #4c555f;
+  --color-asphalt-700: #39414a;
+  --color-asphalt-800: #242a31;
+  --color-asphalt-900: #141920;
+  --color-asphalt-950: #0b0e12;
+
+  /* Hormigón mineral cálido para secciones editoriales claras */
+  --color-concrete-50: #f8f7f3;
+  --color-concrete-100: #f1efe9;
+  --color-concrete-200: #e4e1d8;
 
   /* Amarillo señalización vial */
   --color-signal-50: #fffbeb;
@@ -32,24 +39,123 @@
   --color-signal-800: #92470e;
   --color-signal-900: #783b0f;
 
+  --font-display: "Barlow Condensed", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text-hero: clamp(2.5rem, 6vw, 4.75rem);
-  --text-section: clamp(1.875rem, 3.5vw, 2.75rem);
+  --text-hero: clamp(3.15rem, 7.2vw, 6.25rem);
+  --text-section: clamp(2.15rem, 4.2vw, 3.65rem);
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-neon: var(--neon);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-glass-thin-bg: var(--glass-thin-bg);
+  --color-glass-strong-bg: var(--glass-strong-bg);
+  --color-glass-border: var(--glass-border);
+  --color-glass-bg: var(--glass-bg);
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-vertical: marquee-vertical 32s linear infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap, 1rem))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap, 1rem))); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+:root {
+  --background: #f8f7f3;
+  --foreground: #141920;
+  --card: #ffffff;
+  --card-foreground: #141920;
+  --popover: #141920;
+  --popover-foreground: #f8f7f3;
+  --primary: #f5a814;
+  --primary-foreground: #0b0e12;
+  --secondary: #ecece8;
+  --secondary-foreground: #141920;
+  --muted: #ecece8;
+  --muted-foreground: #636c76;
+  --accent: #f5a814;
+  --accent-foreground: #0b0e12;
+  --border: #d8d8d2;
+  --border-strong: rgba(20, 25, 32, 0.14);
+  --neon: #f5a814;
+  --success: #22c55e;
+  --warning: #f5a814;
+  --glass-bg: rgba(248, 247, 243, 0.72);
+  --glass-border: rgba(20, 25, 32, 0.1);
+  --glass-strong-bg: rgba(248, 247, 243, 0.88);
+  --glass-thin-bg: rgba(248, 247, 243, 0.55);
+}
+
+.dark {
+  --background: #0b0e12;
+  --foreground: #f8f7f3;
+  --card: #141920;
+  --card-foreground: #f8f7f3;
+  --popover: #141920;
+  --popover-foreground: #f8f7f3;
+  --primary: #f5a814;
+  --primary-foreground: #0b0e12;
+  --secondary: #242a31;
+  --secondary-foreground: #f8f7f3;
+  --muted: #242a31;
+  --muted-foreground: #9ba3ac;
+  --accent: #f5a814;
+  --accent-foreground: #0b0e12;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --glass-bg: rgba(15, 19, 24, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-strong-bg: rgba(15, 19, 24, 0.88);
+  --glass-thin-bg: rgba(15, 19, 24, 0.55);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background-color: var(--color-asphalt-950);
   }
 
   body {
-    @apply bg-white text-asphalt-800 font-sans antialiased;
+    @apply bg-concrete-50 text-asphalt-800 font-sans antialiased;
     text-wrap: pretty;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
@@ -57,7 +163,6 @@
     text-wrap: balance;
   }
 
-  /* Compensa el header fijo al saltar a un ancla */
   :target {
     scroll-margin-top: 6rem;
   }
@@ -67,7 +172,7 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-signal-600;
+    @apply outline-2 outline-offset-2 outline-signal-500;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -81,49 +186,59 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  .font-display-tight {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .tech-label {
+    font-family: var(--font-mono);
+    @apply text-[0.7rem] font-medium uppercase tracking-[0.2em];
   }
 
   /* Etiqueta superior de sección */
-  /* signal-800 sobre fondos claros: signal-700 se queda en 4.37:1, por debajo de AA */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase
-           tracking-[0.18em] text-signal-800;
+    font-family: var(--font-mono);
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase
+           tracking-[0.2em] text-signal-800;
   }
 
   .eyebrow::before {
     content: "";
-    @apply block h-px w-8 bg-signal-500;
+    @apply block h-[2px] w-7 bg-signal-500;
   }
 
-  /*
-    Tailwind 4 no permite @apply de clases de componente propias, así que la
-    base del botón se declara una vez con un selector agrupado.
-  */
   .btn,
   .btn-primary,
   .btn-dark,
   .btn-outline,
   .btn-ghost-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3.5
-           text-sm font-semibold tracking-wide transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[2px] px-6 py-3.5
+           text-sm font-semibold tracking-wide transition-all duration-200
+           active:scale-[0.98];
   }
 
   .btn-primary {
-    @apply bg-signal-500 text-asphalt-950 hover:bg-signal-400;
+    @apply bg-signal-500 text-asphalt-950 hover:bg-signal-400
+           shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_10px_28px_-10px_rgba(245,168,20,0.55)];
   }
 
   .btn-dark {
-    @apply bg-asphalt-900 text-white hover:bg-asphalt-800;
+    @apply bg-asphalt-900 text-white hover:bg-asphalt-800
+           shadow-[0_1px_0_rgba(255,255,255,0.08)_inset];
   }
 
   .btn-outline {
-    @apply border border-asphalt-300 text-asphalt-800 hover:border-asphalt-900
-           hover:bg-asphalt-900 hover:text-white;
+    @apply border border-asphalt-300 text-asphalt-900 hover:border-asphalt-950
+           hover:bg-asphalt-950 hover:text-white;
   }
 
   .btn-ghost-light {
-    @apply border border-white/30 text-white hover:bg-white hover:text-asphalt-900;
+    @apply border border-white/25 bg-white/[0.04] text-white backdrop-blur-sm
+           hover:border-white hover:bg-white hover:text-asphalt-950;
   }
 
   .prose-asfalcat {
@@ -131,11 +246,67 @@
   }
 }
 
-/* Franja diagonal de señalización — usada como separador */
+/* Textura mineral de asfalto compactado para superficies oscuras */
+.asphalt-surface {
+  position: relative;
+  background-color: var(--color-asphalt-950);
+}
+.asphalt-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Textura mineral cálida de hormigón arquitectónico */
+.concrete-surface {
+  position: relative;
+  background-color: var(--color-concrete-100);
+}
+.concrete-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Franja diagonal de señalización vial */
 .hazard-stripe {
   background-image: repeating-linear-gradient(
     -45deg,
-    var(--color-signal-500) 0 12px,
-    var(--color-asphalt-900) 12px 24px
+    var(--color-signal-500) 0 11px,
+    var(--color-asphalt-950) 11px 22px
   );
+}
+
+/* Línea discontinua vial animada sutil */
+.road-marking-line {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-signal-500) 0 28px,
+    transparent 28px 50px
+  );
+}
+
+@utility scrollbar-hide {
+  &::-webkit-scrollbar { display: none; }
+  scrollbar-width: none;
+}
+
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -24px rgb(0 0 0 / 0.45);
+}
+
+@utility press {
+  transition: transform 120ms var(--ease-out);
+  &:active { transform: scale(0.97); }
 }

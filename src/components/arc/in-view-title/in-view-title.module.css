@@ -1,0 +1,15 @@
+.wrap { min-width: 0; color: inherit; }
+.wrap :is(h1, h2, h3) {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+.clip { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .14em .2em; margin: -.08em -.14em -.2em; }
+.lineClip { display: block; overflow: hidden; padding: .06em .12em .18em; margin: -.06em -.12em -.18em; }
+.clip > span, .lineClip > span, .blurWord, .trackWord, .trackWord > span { display: inline-block; }
+.trackWord { white-space: nowrap; }
+.wipe { padding: .1em .12em .22em; margin: -.1em -.12em -.22em; mask-image: linear-gradient(90deg, #000 44%, transparent 56%); mask-size: 230% 100%; mask-repeat: no-repeat; mask-position: var(--wipe, 0%) 0; }
+.pending .part { animation: settle .45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; }
+@keyframes settle { to { opacity: 1; transform: none; filter: none; --wipe: 0%; mask-image: none; } }
+@media (prefers-reduced-motion: reduce) { .part { opacity: 1 !important; transform: none !important; filter: none !important; mask-image: none !important; } .pending .part { animation: none; } }
